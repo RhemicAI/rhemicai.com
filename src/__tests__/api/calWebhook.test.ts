@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { respVal } from "@/app/api/cal-webhook/route";
+import { respVal } from "@/app/api/cal-webhook/responses";
 
 describe("respVal", () => {
   it("returns a plain string value as-is", () => {
