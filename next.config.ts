@@ -1,7 +1,23 @@
 import type { NextConfig } from "next";
+import { BlaWebpackPlugin } from "bla-agents/bundler";
 import { getSecurityHeaders } from "./src/lib/securityHeaders";
 
 const nextConfig: NextConfig = {
+  turbopack: {},
+  productionBrowserSourceMaps: false,
+  webpack(config, { dev, isServer }) {
+    if (!dev && !isServer) {
+      config.plugins.push(
+        new BlaWebpackPlugin({
+          include: /^static\/chunks\/app\/.*\.js$/,
+          intensity: "stealth",
+          honeySourceMap: false,
+          failBuildOnError: true,
+        }),
+      );
+    }
+    return config;
+  },
   serverExternalPackages: ["@napi-rs/canvas", "pdf-parse", "pdfjs-dist"],
   outputFileTracingIncludes: {
     "/api/careers/applications": ["./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],

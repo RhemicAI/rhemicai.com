@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "node:crypto";
+import { respVal } from "./responses";
 import {
   clickupRequest,
   requiredEnv,
@@ -26,23 +27,6 @@ export const runtime = "nodejs";
 
 const CAL_EVENT_TYPE_ID = 5849618;
 const DEFAULT_SALES_PIPELINE_LIST_ID = "901714155435";
-
-// ---------------------------------------------------------------------------
-// Cal.com response value extractor.
-// Cal v2 field answers may be a plain string OR {label, value, isHidden}.
-// ---------------------------------------------------------------------------
-export function respVal(
-  responses: Record<string, unknown>,
-  slug: string,
-): string {
-  const v = responses[slug];
-  if (v == null) return "";
-  if (typeof v === "object") {
-    const obj = v as Record<string, unknown>;
-    return typeof obj.value === "string" ? obj.value : "";
-  }
-  return String(v);
-}
 
 // ---------------------------------------------------------------------------
 // POST handler
